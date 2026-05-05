@@ -1,11 +1,8 @@
-const app = require("./src/app");
+const app = require("./src/app")
+const connectDB = require('./src/db/db');
 
-// --- ADD THIS TEMPORARY ROUTE ---
-app.post('/banana', (req, res) => {
-    res.send("THE SERVER HEARS YOU!");
-});
-// --------------------------------
-
-app.listen(3000, () => {
-    console.log("Server is running - BANANA");
-});
+connectDB()
+ 
+app.listen(3000,()=>{
+    console.log("Server is running at 3000")
+})
